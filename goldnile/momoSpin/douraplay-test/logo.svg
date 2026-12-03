@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 54" width="200" height="54" role="img" aria-label="LOBBY">
+  <!-- 占位 logo，上线前替换 -->
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6a8" />
+      <stop offset="0.5" stop-color="#f5c542" />
+      <stop offset="1" stop-color="#c98a12" />
+    </linearGradient>
+  </defs>
+  <path d="M6 45 20 9h11L17 45z" fill="url(#gold)" />
+  <path d="M22 45 36 9h6L28 45z" fill="url(#gold)" opacity="0.55" />
+  <text
+    x="48"
+    y="39"
+    font-family="'Arial Black', 'Segoe UI Black', Arial, Helvetica, sans-serif"
+    font-size="32"
+    font-weight="900"
+    font-style="italic"
+    letter-spacing="1"
+    fill="url(#gold)"
+  >LOBBY</text>
+</svg>
