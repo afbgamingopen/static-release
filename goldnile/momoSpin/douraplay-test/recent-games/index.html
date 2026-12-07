@@ -46,7 +46,7 @@
         }
       } catch {}
     </script>
-    <script type="module" crossorigin src="/assets/index-CYpjH3BK.js"></script>
+    <script type="module" crossorigin src="/assets/index-CUZ_55On.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-BdGd_zQ1.css">
   </head>
   <body>
@@ -55,19 +55,13 @@
     
     <script>
       try {
-        const grids = document.querySelectorAll('[data-mobile-game-skeleton]')
-        const counts = grids.length ? JSON.parse(sessionStorage.getItem('lobby.mobileHomeGameCounts')) : null
-        if (counts) {
-          for (const grid of grids) {
-            const key = grid.dataset.mobileGameSkeleton
-            const count = counts[key]
-            const placeholders = [...grid.querySelectorAll(':scope > [data-mobile-game-placeholder]')]
-            if (!Number.isInteger(count) || count < 0) continue
-            // 分类数据的数量不包含固定的最近游戏入口。
-            const visibleCount = key === 'categories' ? count + 1 : count
-            if (visibleCount > placeholders.length) continue
-            for (const placeholder of placeholders.slice(visibleCount)) placeholder.remove()
-            if (count === 0 && key === 'popularGames') {
+        const grid = document.querySelector('[data-mobile-game-skeleton="popularGames"]')
+        if (grid) {
+          const count = JSON.parse(sessionStorage.getItem('lobby.mobileHomeGameCounts'))?.popularGames
+          const placeholders = [...grid.querySelectorAll(':scope > [data-mobile-game-placeholder]')]
+          if (Number.isInteger(count) && count >= 0 && count <= placeholders.length) {
+            for (const placeholder of placeholders.slice(count)) placeholder.remove()
+            if (count === 0) {
               const section = grid.closest('section')
               grid.hidden = true
               section.querySelector('h2').hidden = true
