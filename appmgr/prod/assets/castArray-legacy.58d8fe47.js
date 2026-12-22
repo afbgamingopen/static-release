@@ -1,0 +1,1 @@
+System.register(["./index-legacy.8194fc83.js"],function(e,t){"use strict";var n;return{setters:[function(e){n=e.aS}],execute:function(){e("c",function(){if(!arguments.length)return[];var e=arguments[0];return n(e)?e:[e]})}}});
