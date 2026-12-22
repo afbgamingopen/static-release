@@ -1,0 +1,1 @@
+System.register(["./index-legacy.c2a7307e.js"],function(e,t){"use strict";var n,r,u,i,c;return{setters:[function(e){n=e.eQ,r=e.eR,u=e.eS,i=e.b6,c=e.aX}],execute:function(){e({b:function(e,t){return n(r(e,t,u),e+"")},i:function(e){return i(e)&&c(e)}})}}});
