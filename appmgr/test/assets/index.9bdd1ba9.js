@@ -1,1 +1,0 @@
-import{B as a,ap as t,z as l,h as n}from"./index.abcf4786.js";function u(){const u=l(),e=n(0),i=a(()=>({minWidth:"".concat(Math.max(e.value,11),"px")}));return t(u,()=>{var a,t;e.value=null!=(t=null==(a=u.value)?void 0:a.getBoundingClientRect().width)?t:0}),{calculatorRef:u,calculatorWidth:e,inputStyle:i}}export{u};
