@@ -1,0 +1,1 @@
+import{a4 as t}from"./index.64859534.js";const r=r=>t({url:"/risk/getKycReviewList",method:"get",params:r}),s=r=>t({url:"/risk/submitAccountKyc",method:"post",headers:{"Content-Type":"multipart/form-data"},silentError:!0,data:r}),e=r=>t({url:"/risk/reviewKyc",method:"post",data:r});export{r as g,e as r,s};
