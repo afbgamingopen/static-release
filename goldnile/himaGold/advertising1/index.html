@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no" />
+  <meta property="og:title" content="HimaGold - Download APK" />
+  <meta property="og:description" content="Download HimaGold APK for Android and start your adventure now!" />
+  <meta property="og:image" content="https://play.himagold.net/files/background.jpg" />
+  <meta property="og:image:secure_url" content="https://play.himagold.net/files/background.jpg" />
+  <meta property="og:url" content="https://play.himagold.net/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HimaGold - Download APK" />
+  <meta name="twitter:description" content="Download HimaGold APK for Android and start your adventure now!" />
+  <meta name="theme-color" content="#062814" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <title>HimaGold</title>
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Arial", sans-serif;
+      background-color: #062814;
+    }
+
+    body {
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    img {
+      margin: 0;
+      padding: 0;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 550px;
+      min-height: 100vh;
+      background-color: #062814;
+      overflow-x: hidden;
+    }
+
+    /* 整页设计图 + 百分比定位下载按钮，保证各种屏宽下对齐预留区 */
+    .page {
+      position: relative;
+      width: 100%;
+    }
+
+    .page .bg {
+      width: 100%;
+      height: auto;
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+
+    .btn-wrap {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      top: 83.2%;
+      transform: translate(-50%, -50%);
+      width: 68%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .download-btn {
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    .download-btn img {
+      width: 100%;
+      height: auto;
+      -webkit-user-drag: none;
+      pointer-events: none;
+    }
+
+    .download-btn:hover {
+      filter: drop-shadow(0 10px 22px rgba(255, 200, 60, 0.35));
+    }
+
+    .download-btn:active {
+      animation: none;
+      transform: scale(0.95);
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+    }
+
+    @keyframes pulse {
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.025);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .download-btn {
+        animation: none;
+      }
+    }
+  </style>
+
+  <!-- Meta Pixel Code（拿到像素 ID 后填入 FB_PIXEL_ID 即可启用） -->
+  <script>
+    const FB_PIXEL_ID = "";
+    if (FB_PIXEL_ID) {
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod
+            ? n.callMethod.apply(n, arguments)
+            : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = "2.0";
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(
+        window,
+        document,
+        "script",
+        "https://connect.facebook.net/en_US/fbevents.js",
+      );
+      fbq("init", FB_PIXEL_ID);
+      fbq("track", "PageView");
+    }
+  </script>
+  <!-- End Meta Pixel Code -->
+</head>
+
+<body>
+  <div class="container">
+    <div class="page">
+      <img class="bg" src="files/background.jpg" alt="HimaGold" />
+      <div class="btn-wrap">
+        <button type="button" class="download-btn" onclick="onClickBtn()" aria-label="Download APK">
+          <img src="files/download.png" alt="Download APK" />
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="files/common.js"></script>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const APK_NAME = "himagold.prod.2.0.355992.apk";
+    const APK_BASE = "https://downloads.himagold.net/";
+    const API_BASE = "https://api.anubisriches.com/api/advertising";
+    let lastClickTime = 0;
+
+    function sendTrack(endpoint) {
+      fetch(getUrl(API_BASE + endpoint)).catch(() => { });
+    }
+
+    window.onload = function () {
+      sendTrack("/onshow");
+    };
+
+    function downloadApk() {
+      const a = document.createElement("a");
+      a.href = APK_BASE + APK_NAME;
+      a.download = "";
+      a.addEventListener("click", (e) => e.stopPropagation());
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => a.remove(), 5000);
+    }
+
+    function onClickBtn() {
+      // 防止短时间内误触连点触发重复下载
+      const now = Date.now();
+      if (now - lastClickTime < 800) return;
+      lastClickTime = now;
+
+      const leadId = urlParams.get("leadId") || "";
+      const fbc = urlParams.get("fbclid") || "";
+      const fbp = getCookie("_fbp") || "";
+      const { origin, pathname } = window.location;
+
+      const copyParam = {
+        fbc,
+        fbp,
+        leadId,
+        link: getUrl(origin + pathname),
+      };
+      copyText(JSON.stringify(copyParam));
+      downloadApk();
+      sendTrack("/ondownload");
+    }
+  </script>
+</body>
+
+</html>
